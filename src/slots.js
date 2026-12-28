@@ -29,7 +29,9 @@ export function openHours(pitch, date) {
   const { venue } = pitch;
   if (venue.closedDays.includes(weekdayOf(date))) return [];
   const open = Number(venue.opens.slice(0, 2));
-  const close = Number(venue.closes.slice(0, 2));
+  // Some venues close later on some days (Vijay Nagar: midnight on Fri and Sat).
+  const late = venue.lateClose?.days.includes(weekdayOf(date));
+  const close = Number((late ? venue.lateClose.closes : venue.closes).slice(0, 2));
   const hours = [];
   for (let h = open; h < close; h++) hours.push(h);
   return hours;
